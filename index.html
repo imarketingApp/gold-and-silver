@@ -1,0 +1,1681 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ذهب وفضة | Gold & Silver</title>
+
+    <meta name="description" content="الموقع الرسمي لتطبيق ذهب وفضة من ذكاء الجوهرة. تابع أسعار الذهب والفضة، وأدر مقتنياتك واحسب الزكاة.">
+
+    <meta name="theme-color" content="#0b0b0d">
+
+    <style>
+        :root {
+            --background: #0b0b0d;
+            --card: #151518;
+            --gold: #d4af37;
+            --gold-light: #f8df91;
+            --text: #f5f5f5;
+            --muted: #a6a6ad;
+            --border: rgba(212,175,55,.19);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", Tahoma, Arial, sans-serif;
+            line-height: 1.9;
+        }
+
+        a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: white;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11,11,13,.96);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 78px;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 80px 0;
+            background: radial-gradient(
+                ellipse at 50% 0%,
+                rgba(212,175,55,.15),
+                transparent 65%
+            );
+        }
+
+        .app-logo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 34px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 15px 65px rgba(212,175,55,.15);
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        h1 {
+            font-size: clamp(44px, 8vw, 78px);
+            margin: 5px 0;
+            line-height: 1.4;
+            background: linear-gradient(
+                135deg,
+                #fff2bc,
+                #d4af37,
+                #a17a20
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 20px auto 30px;
+            font-size: 18px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 27px;
+            border-radius: 12px;
+            font-weight: bold;
+            border: 1px solid var(--gold);
+            transition: .2s;
+        }
+
+        .button-primary {
+            background: linear-gradient(
+                135deg,
+                #f5d77e,
+                #c49b29
+            );
+            color: #111;
+        }
+
+        .button-primary:hover {
+            color: #111;
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            color: var(--gold);
+        }
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 32px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            color: var(--gold-light);
+            margin: 0 0 10px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: var(--gold-light);
+            font-size: 19px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: rgba(212,175,55,.1);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            font-size: 24px;
+        }
+
+        .premium {
+            background: linear-gradient(
+                145deg,
+                #211c10,
+                #151518
+            );
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            padding: 35px;
+        }
+
+        .premium h2 {
+            color: var(--gold-light);
+            margin-top: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 460px;
+        }
+
+        th, td {
+            padding: 15px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: right;
+            font-size: 14px;
+        }
+
+        th {
+            color: var(--gold);
+        }
+
+        .yes {
+            color: #78d9a2;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .notice {
+            background: rgba(212,175,55,.07);
+            border-right: 3px solid var(--gold);
+            border-radius: 10px;
+            padding: 18px;
+            color: var(--muted);
+            font-size: 14px;
+            margin: 22px 0;
+        }
+
+        .policy-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .policy-nav a {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-size: 13px;
+        }
+
+        .policy {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 22px;
+            scroll-margin-top: 110px;
+        }
+
+        .policy h2 {
+            color: var(--gold-light);
+            font-size: 25px;
+            margin-top: 0;
+        }
+
+        .policy h3 {
+            color: var(--gold);
+            font-size: 18px;
+            margin-top: 26px;
+            margin-bottom: 8px;
+        }
+
+        .policy p, .policy li {
+            color: #c6c6cc;
+            font-size: 15px;
+        }
+
+        .policy ul, .policy ol {
+            padding-right: 23px;
+        }
+
+        .policy li {
+            margin-bottom: 7px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-email {
+            display: block;
+            direction: ltr;
+            overflow-wrap: anywhere;
+            font-size: 17px;
+            margin: 18px 0;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--gold-light);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: #0e0e11;
+            color: white;
+            border-radius: 10px;
+            padding: 13px;
+            font: inherit;
+            margin-bottom: 17px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: #080809;
+            padding: 40px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navigation {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 12px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            html {
+                scroll-padding-top: 145px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 480px;
+                padding: 50px 0;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .policy, .premium, .card {
+                padding: 22px;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .policy h2 {
+                font-size: 22px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navigation">
+
+        <a class="brand" href="#home">
+            <img src="logo.png" alt="شعار ذهب وفضة"
+                 onerror="this.style.display='none'">
+            ذهب وفضة
+        </a>
+
+        <nav aria-label="القائمة الرئيسية">
+            <a href="#home">الرئيسية</a>
+            <a href="#features">المزايا</a>
+            <a href="#premium">الاشتراكات</a>
+            <a href="#policies">السياسات</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+        <div class="container">
+
+            <img class="app-logo"
+                 src="logo.png"
+                 alt="أيقونة تطبيق ذهب وفضة"
+                 onerror="this.style.display='none'">
+
+            <div class="eyebrow">GOLD & SILVER</div>
+
+            <h1>ذهب وفضة</h1>
+
+            <p>
+                تابع أسعار الذهب والفضة، واحسب قيمة مقتنياتك،
+                وأدر محفظتك، وتابع الزكاة وتنبيهات الأسعار
+                في تطبيق واحد مصمم للسوق السعودي.
+            </p>
+
+            <div class="buttons">
+                <a class="button button-primary" href="#features">
+                    اكتشف التطبيق
+                </a>
+
+                <a class="button button-secondary" href="#contact">
+                    الدعم الفني
+                </a>
+            </div>
+
+            <p style="font-size:13px">
+                أحد تطبيقات ذكاء الجوهرة
+                · المملكة العربية السعودية
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>كل ما تحتاجه لمتابعة الذهب والفضة</h2>
+                <p>أدوات تساعدك على متابعة السوق وفهم قيمة مقتنياتك.</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="feature-icon">📈</div>
+                    <h3>أسعار الذهب والفضة</h3>
+                    <p>
+                        متابعة أسعار المعادن والعيارات المدعومة
+                        بالريال السعودي مع وقت آخر تحديث.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="feature-icon">🧮</div>
+                    <h3>حاسبة البيع والشراء</h3>
+                    <p>
+                        تقدير قيمة القطع بحسب الوزن والعيار
+                        والمصنعية ووزن الأحجار والإضافات.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="feature-icon">💰</div>
+                    <h3>محفظتي</h3>
+                    <p>
+                        حفظ مقتنيات الذهب والفضة ومتابعة
+                        قيمتها السوقية التقديرية.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>تنبيهات الأسعار</h3>
+                    <p>
+                        تحديد السعر المستهدف وتلقي الإشعارات
+                        عند تحقق الشروط وتوفر الخدمة.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="feature-icon">📊</div>
+                    <h3>تحليل السوق</h3>
+                    <p>
+                        رسوم بيانية تساعدك على متابعة
+                        تغيرات أسعار الذهب والفضة.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>حاسبة الزكاة</h3>
+                    <p>
+                        حساب الزكاة التقديرية للذهب والفضة
+                        بحسب البيانات التي تدخلها.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PREMIUM -->
+
+    <section id="premium">
+        <div class="container">
+
+            <div class="premium">
+
+                <div class="eyebrow">PREMIUM</div>
+
+                <h2>العضوية المميزة</h2>
+
+                <p class="muted">
+                    باقات أسبوعية وشهرية وسنوية تمنحك
+                    مزايا إضافية عند تفعيل خدمة الاشتراكات.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الميزة</th>
+                                <th>مجاني</th>
+                                <th>مميز</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>أسعار الذهب والفضة</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>جميع العيارات المدعومة</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>الرسم البياني اليومي</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>الحاسبة الأساسية</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>حاسبة الزكاة</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>حفظ المقتنيات</td>
+                                <td>قطعة واحدة</td>
+                                <td>غير محدود</td>
+                            </tr>
+                            <tr>
+                                <td>تنبيهات الأسعار</td>
+                                <td>تنبيه نشط واحد</td>
+                                <td>غير محدود</td>
+                            </tr>
+                            <tr>
+                                <td>تحليل الأرباح والخسائر</td>
+                                <td>—</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>الرسوم البيانية المتقدمة</td>
+                                <td>—</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>حاسبة البيع والشراء المتقدمة</td>
+                                <td>—</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>سجلات الزكاة السنوية</td>
+                                <td>—</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td>تصدير تقارير PDF</td>
+                                <td>—</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="notice">
+                    المزايا الموضحة تمثل الباقات المعتمدة عند تشغيلها.
+                    تظهر الأسعار الفعلية والمزايا المتاحة قبل الشراء
+                    داخل التطبيق عبر Apple.
+                    مقارنة المحلات وتقييم المصنعية وتذكيرات الزكاة
+                    مزايا قيد التطوير.
+                </div>
+
+                <a href="#subscriptions"
+                   class="button button-secondary">
+                    سياسة الاشتراكات
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGAL POLICIES -->
+
+    <section id="policies">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>السياسات والأحكام</h2>
+                <p>
+                    تعرف على حقوقك وكيفية استخدام بياناتك
+                    وشروط الاستفادة من خدمات التطبيق.
+                </p>
+            </div>
+
+            <div class="policy-nav">
+                <a href="#privacy">سياسة الخصوصية</a>
+                <a href="#terms">شروط الاستخدام</a>
+                <a href="#subscriptions">الاشتراكات</a>
+                <a href="#refund">الإلغاء والاسترداد</a>
+                <a href="#delete-account">حذف الحساب</a>
+                <a href="#disclaimer">إخلاء المسؤولية</a>
+            </div>
+
+            <!-- PRIVACY POLICY -->
+
+            <article class="policy" id="privacy">
+
+                <h2>سياسة الخصوصية</h2>
+
+                <p>
+                    تطبيق ذهب وفضة — ذكاء الجوهرة —
+                    المملكة العربية السعودية.
+                </p>
+
+                <h3>1. مقدمة</h3>
+
+                <p>
+                    نلتزم باحترام خصوصية المستخدمين وحماية
+                    بياناتهم الشخصية وفق الأنظمة المعمول بها
+                    في المملكة العربية السعودية، بما في ذلك
+                    نظام حماية البيانات الشخصية ولوائحه ذات الصلة.
+                </p>
+
+                <h3>2. البيانات التي قد نجمعها</h3>
+
+                <ul>
+                    <li>الاسم والبريد الإلكتروني ومعرف الحساب.</li>
+                    <li>نوع الحساب وطريقة تسجيل الدخول.</li>
+                    <li>حالة التحقق من البريد الإلكتروني.</li>
+                    <li>المدينة التي يدخلها المستخدم.</li>
+                    <li>بيانات مقتنيات الذهب والفضة.</li>
+                    <li>الأوزان والعيارات وتكاليف الشراء والمصنعية.</li>
+                    <li>تواريخ الشراء والملاحظات التي يدخلها المستخدم.</li>
+                    <li>تنبيهات الأسعار وسجلات الزكاة.</li>
+                    <li>حالة الاشتراك ومعرفات معاملات الشراء.</li>
+                    <li>رموز تسجيل الأجهزة لخدمات الإشعارات.</li>
+                    <li>معلومات الجهاز وإصدار التطبيق.</li>
+                    <li>بيانات تشخيص الأعطال والأداء عند جمعها.</li>
+                    <li>المراسلات المرسلة إلى الدعم الفني.</li>
+                </ul>
+
+                <h3>3. أغراض استخدام البيانات</h3>
+
+                <ul>
+                    <li>إنشاء الحساب وإدارته والتحقق من الهوية.</li>
+                    <li>حفظ المقتنيات ومزامنة البيانات.</li>
+                    <li>تقديم الحسابات والتقديرات المطلوبة.</li>
+                    <li>إرسال تنبيهات الأسعار والتذكيرات عند توفرها.</li>
+                    <li>التحقق من الاشتراكات وإدارة صلاحيات العضوية.</li>
+                    <li>تخصيص الخدمات بحسب المدينة.</li>
+                    <li>حماية الحسابات وتحسين أمان الخدمة.</li>
+                    <li>معالجة الأخطاء وطلبات الدعم الفني.</li>
+                    <li>الوفاء بالالتزامات النظامية.</li>
+                </ul>
+
+                <h3>4. الأساس النظامي للمعالجة</h3>
+
+                <p>
+                    تتم معالجة البيانات لتقديم الخدمات المطلوبة
+                    وتنفيذ الالتزامات النظامية وتحقيق المصالح
+                    المشروعة المسموح بها نظامًا، أو بناء على
+                    موافقة المستخدم عندما تكون مطلوبة.
+                </p>
+
+                <h3>5. مزودو الخدمات الخارجيون</h3>
+
+                <ul>
+                    <li>
+                        Firebase: المصادقة والإشعارات
+                        وتشخيص الأعطال عند تفعيله.
+                        <a href="https://firebase.google.com/support/privacy"
+                           target="_blank" rel="noopener noreferrer">
+                            سياسة الخصوصية
+                        </a>
+                    </li>
+
+                    <li>
+                        Railway: استضافة الخوادم وقواعد البيانات.
+                        <a href="https://railway.com/legal/privacy"
+                           target="_blank" rel="noopener noreferrer">
+                            سياسة الخصوصية
+                        </a>
+                    </li>
+
+                    <li>
+                        Apple: تسجيل الدخول والمشتريات
+                        والاشتراكات.
+                        <a href="https://www.apple.com/legal/privacy/"
+                           target="_blank" rel="noopener noreferrer">
+                            سياسة الخصوصية
+                        </a>
+                    </li>
+
+                    <li>
+                        مزودو بيانات أسعار الذهب والفضة
+                        لتوفير معلومات السوق.
+                    </li>
+                </ul>
+
+                <h3>6. مشاركة البيانات</h3>
+
+                <p>
+                    لا نبيع البيانات الشخصية للمستخدمين.
+                    قد تتم مشاركة البيانات اللازمة مع مزودي
+                    الخدمات لتشغيل التطبيق أو تنفيذ التزام
+                    نظامي أو حماية أمن الخدمة وحقوق المستخدمين.
+                </p>
+
+                <p>
+                    لا يتم إتاحة بيانات مقتنيات المستخدم
+                    الشخصية لمحلات الذهب والفضة لمجرد
+                    استخدام خدمة المقارنة عند توفرها.
+                </p>
+
+                <h3>7. نقل البيانات خارج المملكة</h3>
+
+                <p>
+                    قد تتم استضافة البيانات أو معالجتها خارج
+                    المملكة العربية السعودية بحسب مواقع مزودي
+                    الخدمات، مع مراعاة المتطلبات النظامية
+                    المتعلقة بنقل البيانات الشخصية.
+                </p>
+
+                <h3>8. حماية البيانات</h3>
+
+                <p>
+                    نستخدم تدابير تقنية وتنظيمية لحماية البيانات،
+                    تشمل المصادقة والتحقق من الصلاحيات
+                    وتأمين الاتصال بالخوادم.
+                    لا توجد وسيلة إلكترونية تضمن الحماية المطلقة.
+                </p>
+
+                <h3>9. الاحتفاظ بالبيانات</h3>
+
+                <p>
+                    نحتفظ بالبيانات للمدة اللازمة لتقديم الخدمات
+                    وإدارة الحساب والوفاء بالالتزامات النظامية.
+                    عند حذف الحساب، تتم معالجة البيانات وفق
+                    سياسة حذف الحساب والبيانات.
+                </p>
+
+                <p>
+                    قد يتم الاحتفاظ ببعض السجلات للمدد اللازمة
+                    للوفاء بالتزامات نظامية أو مالية أو أمنية
+                    مشروعة.
+                </p>
+
+                <h3>10. حقوق المستخدم</h3>
+
+                <ul>
+                    <li>العلم بكيفية معالجة البيانات الشخصية.</li>
+                    <li>الوصول إلى البيانات الشخصية.</li>
+                    <li>طلب الحصول على نسخة منها.</li>
+                    <li>طلب تصحيح البيانات أو تحديثها.</li>
+                    <li>طلب إتلاف البيانات وفق الشروط النظامية.</li>
+                    <li>سحب الموافقة عندما تكون المعالجة مبنية عليها.</li>
+                    <li>تقديم شكوى إلى الجهة المختصة.</li>
+                </ul>
+
+                <p>
+                    يمكن ممارسة هذه الحقوق من خلال التواصل
+                    مع الدعم الفني عبر البريد الإلكتروني.
+                </p>
+
+                <h3>11. الإشعارات</h3>
+
+                <p>
+                    يمكن التحكم في الإشعارات من إعدادات التطبيق
+                    أو الجهاز. قد يؤدي تعطيلها إلى عدم وصول
+                    تنبيهات الأسعار والتذكيرات.
+                </p>
+
+                <h3>12. بيانات الموقع</h3>
+
+                <p>
+                    تستخدم المدينة التي يدخلها المستخدم
+                    لتخصيص الخدمات. لا تتطلب الخدمات الأساسية
+                    مشاركة الموقع الجغرافي الدقيق.
+                </p>
+
+                <h3>13. بيانات الدفع</h3>
+
+                <p>
+                    تتم المشتريات عبر نظام الدفع الخاص بشركة Apple.
+                    لا يستقبل التطبيق بيانات البطاقة البنكية الكاملة.
+                    تستخدم معرفات المعاملات وحالة الاشتراك
+                    للتحقق من العضوية المدفوعة.
+                </p>
+
+                <h3>14. التقارير</h3>
+
+                <p>
+                    قد تتضمن تقارير PDF بيانات مقتنيات المستخدم.
+                    يتحمل المستخدم مسؤولية حماية النسخ التي
+                    يحفظها أو يشاركها خارج التطبيق.
+                </p>
+
+                <h3>15. حذف الحساب</h3>
+
+                <p>
+                    راجع
+                    <a href="#delete-account">سياسة حذف الحساب</a>
+                    لمعرفة الإجراءات والبيانات المشمولة بالحذف.
+                </p>
+
+                <h3>16. خصوصية الأطفال</h3>
+
+                <p>
+                    التطبيق ليس مخصصًا لجمع بيانات الأطفال
+                    بصورة متعمدة. يجب الحصول على موافقة ولي
+                    الأمر عندما تكون مطلوبة نظامًا.
+                </p>
+
+                <h3>17. الإعلانات والتتبع</h3>
+
+                <p>
+                    لا يتضمن الإصدار الحالي خدمات إعلانية مفعلة.
+                    في حال إضافة خدمات إعلانية مستقبلًا،
+                    سيتم تحديث السياسة وتوفير الموافقات
+                    اللازمة قبل المعالجة التي تتطلبها.
+                </p>
+
+                <h3>18. خصوصية الموقع الإلكتروني</h3>
+
+                <p>
+                    لا يستخدم هذا الموقع نماذج تخزين البيانات
+                    أو أدوات تتبع إعلانية مضافة من جانبنا.
+                    تتم استضافته عبر GitHub Pages، وقد يعالج
+                    مزود الاستضافة بيانات الاتصال التقنية
+                    وفق سياسة الخصوصية الخاصة به.
+                </p>
+
+                <p>
+                    نموذج التواصل يفتح تطبيق البريد الإلكتروني
+                    على جهاز المستخدم، ولا يرسل البيانات إلى
+                    خادم خاص بالموقع.
+                </p>
+
+                <h3>19. تحديث السياسة والتواصل</h3>
+
+                <p>
+                    قد يتم تحديث هذه السياسة عند تغير الخدمات
+                    أو المتطلبات النظامية، مع إشعار المستخدم
+                    بالتغييرات الجوهرية بالطريقة المناسبة.
+                </p>
+
+                <p>
+                    للتواصل بشأن الخصوصية:
+                    <a href="mailto:mstrategies11@gmail.com">
+                        mstrategies11@gmail.com
+                    </a>
+                </p>
+
+            </article>
+
+            <!-- TERMS -->
+
+            <article class="policy" id="terms">
+
+                <h2>شروط وأحكام الاستخدام</h2>
+
+                <h3>1. قبول الشروط</h3>
+
+                <p>
+                    يخضع استخدام تطبيق ذهب وفضة لهذه الشروط
+                    وسياسة الخصوصية والأنظمة المعمول بها.
+                </p>
+
+                <h3>2. طبيعة الخدمات</h3>
+
+                <p>
+                    يوفر التطبيق أدوات معلوماتية وتقديرية
+                    لمتابعة أسعار المعادن وحساب قيمة المقتنيات
+                    وإدارة المحفظة والتنبيهات والزكاة.
+                    التطبيق ليس متجرًا لبيع المعادن ولا منصة
+                    تداول أو جهة استثمارية.
+                </p>
+
+                <h3>3. حساب المستخدم</h3>
+
+                <p>
+                    يتحمل المستخدم مسؤولية المحافظة على سرية
+                    بيانات الدخول وتقديم معلومات صحيحة،
+                    وعدم استخدام حسابات الآخرين دون تصريح.
+                </p>
+
+                <h3>4. حساب الضيف</h3>
+
+                <p>
+                    قد يفقد المستخدم إمكانية الوصول إلى بيانات
+                    حساب الضيف عند تسجيل الخروج أو تغيير الجهاز.
+                    يوصى بترقية الحساب إلى حساب دائم.
+                </p>
+
+                <h3>5. أسعار المعادن</h3>
+
+                <p>
+                    تعتمد الأسعار على البيانات المتاحة من
+                    مزودي الأسعار، وقد تتأخر أو تختلف عن
+                    الأسعار الفعلية لدى المحلات.
+                    ينبغي مراجعة وقت آخر تحديث.
+                </p>
+
+                <h3>6. الحاسبات والتقديرات</h3>
+
+                <p>
+                    النتائج تقديرية وتتأثر بالعيار والوزن
+                    والمصنعية والضرائب وحالة القطعة ووزن الأحجار
+                    وتغيرات السوق، ولا تمثل عرضًا ملزمًا للبيع
+                    أو الشراء.
+                </p>
+
+                <h3>7. المحفظة والأرباح والخسائر</h3>
+
+                <p>
+                    تعتمد قيمة المحفظة على بيانات المستخدم
+                    والأسعار المتاحة. الأرباح والخسائر المعروضة
+                    تقديرية ولا تعني تحقيق أرباح أو خسائر فعلية.
+                </p>
+
+                <h3>8. الزكاة</h3>
+
+                <p>
+                    حاسبة الزكاة أداة تقديرية وليست فتوى شرعية.
+                    ينبغي التحقق من الأحكام المناسبة لحالة
+                    المستخدم لدى الجهات المختصة.
+                </p>
+
+                <h3>9. التنبيهات</h3>
+
+                <p>
+                    تعتمد التنبيهات على توفر الأسعار واتصال
+                    الخوادم وخدمات الإشعارات.
+                    لا نضمن وصولها فور تحقق السعر المستهدف.
+                </p>
+
+                <h3>10. مقارنة المحلات والمصنعية</h3>
+
+                <p>
+                    عند توفر الخدمة، تعتمد المقارنات على
+                    البيانات والعروض المتاحة والمدينة والعيار
+                    ونوع القطعة. يجب التحقق من السعر النهائي
+                    والضريبة والمصنعية وشروط العرض مباشرة
+                    مع المحل.
+                </p>
+
+                <h3>11. العضويات</h3>
+
+                <p>
+                    تتوفر خدمات أساسية مجانية ومزايا مدفوعة
+                    عند تفعيل الاشتراكات. تشمل الحدود المجانية
+                    المعتمدة قطعة واحدة في المحفظة وتنبيه
+                    أسعار نشطًا واحدًا.
+                </p>
+
+                <p>
+                    تشمل العضوية المميزة المزايا المتاحة
+                    فعليًا والمبينة قبل الشراء، ولا تعد المزايا
+                    المستقبلية جزءًا من الخدمات المتاحة حاليًا.
+                </p>
+
+                <h3>12. الاستخدام المقبول</h3>
+
+                <ul>
+                    <li>عدم استخدام التطبيق في أنشطة مخالفة للأنظمة.</li>
+                    <li>عدم محاولة اختراق الأنظمة أو الوصول غير المصرح به.</li>
+                    <li>عدم التلاعب بالمشتريات أو الاشتراكات.</li>
+                    <li>عدم تجاوز حدود العضوية بطرق غير مصرح بها.</li>
+                    <li>عدم انتهاك حقوق الملكية الفكرية.</li>
+                </ul>
+
+                <h3>13. الملكية الفكرية</h3>
+
+                <p>
+                    تعود حقوق التطبيق وتصميماته ومحتوياته
+                    الأصلية إلى أصحاب الحقوق المعنيين.
+                    لا يجوز إعادة توزيع التطبيق بصورة غير مصرح بها.
+                </p>
+
+                <h3>14. توفر الخدمة</h3>
+
+                <p>
+                    قد تتأثر الخدمات بالصيانة أو انقطاع الإنترنت
+                    أو توقف خدمات الأطراف الخارجية.
+                    قد لا تتوفر بعض البيانات في جميع الأوقات.
+                </p>
+
+                <h3>15. حدود المسؤولية</h3>
+
+                <p>
+                    في الحدود التي تسمح بها الأنظمة، لا تتحمل
+                    الجهة المطورة مسؤولية القرارات المالية
+                    المبنية على التقديرات المعروضة.
+                    لا تستبعد هذه الشروط الحقوق أو المسؤوليات
+                    التي لا يجوز استبعادها نظامًا.
+                </p>
+
+                <h3>16. الأنظمة المطبقة</h3>
+
+                <p>
+                    تخضع الشروط للأنظمة المعمول بها في
+                    المملكة العربية السعودية، دون الإخلال
+                    بحقوق المستهلك الإلزامية.
+                </p>
+
+                <h3>17. اتفاقية ترخيص Apple</h3>
+
+                <p>
+                    تخضع نسخة التطبيق المتاحة عبر App Store
+                    لاتفاقية الترخيص المطبقة عليها.
+                </p>
+
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+                   target="_blank" rel="noopener noreferrer">
+                    اتفاقية ترخيص Apple القياسية
+                </a>
+
+            </article>
+
+            <!-- SUBSCRIPTIONS -->
+
+            <article class="policy" id="subscriptions">
+
+                <h2>سياسة الاشتراكات والتجديد</h2>
+
+                <h3>1. الباقات</h3>
+
+                <p>
+                    يوفر التطبيق عند تفعيل المشتريات اشتراكات
+                    أسبوعية وشهرية وسنوية متجددة تلقائيًا.
+                    تظهر الأسعار الفعلية والعملة ومدة الاشتراك
+                    والمزايا المتاحة قبل تأكيد الشراء.
+                </p>
+
+                <h3>2. متطلبات الاشتراك</h3>
+
+                <p>
+                    يتطلب الاشتراك حسابًا دائمًا داخل التطبيق.
+                    يتم ربط الاشتراك بالحساب والتحقق من صلاحيته.
+                </p>
+
+                <h3>3. الدفع</h3>
+
+                <p>
+                    يتم خصم قيمة الاشتراك من حساب Apple
+                    عند تأكيد الشراء، ولا يقوم التطبيق
+                    بتحصيل المدفوعات مباشرة.
+                </p>
+
+                <h3>4. التجديد التلقائي</h3>
+
+                <p>
+                    يتجدد الاشتراك تلقائيًا ما لم يتم إلغاء
+                    التجديد قبل انتهاء الفترة الحالية بما
+                    لا يقل عن 24 ساعة.
+                    قد يتم تحصيل قيمة التجديد خلال الأربع
+                    والعشرين ساعة السابقة لانتهاء الفترة.
+                </p>
+
+                <h3>5. إدارة الاشتراك</h3>
+
+                <p>
+                    يمكن إدارة الاشتراك من إعدادات حساب Apple
+                    أو من خيار إدارة الاشتراك داخل التطبيق.
+                </p>
+
+                <a href="https://apps.apple.com/account/subscriptions"
+                   target="_blank" rel="noopener noreferrer">
+                    إدارة اشتراكات Apple
+                </a>
+
+                <h3>6. استعادة المشتريات</h3>
+
+                <p>
+                    يمكن استعادة المشتريات المؤهلة باستخدام
+                    حساب Apple وحساب التطبيق المرتبطين
+                    بالاشتراك من خلال زر استعادة المشتريات.
+                </p>
+
+                <h3>7. انتهاء الاشتراك</h3>
+
+                <p>
+                    عند انتهاء الاشتراك تعود حدود الاستخدام
+                    إلى العضوية المجانية.
+                    لا يؤدي انتهاء الاشتراك بحد ذاته إلى
+                    حذف المقتنيات المحفوظة، ولكن قد يتم
+                    تقييد إضافة مقتنيات أو تنبيهات جديدة
+                    والوصول إلى بعض المزايا المدفوعة.
+                </p>
+
+                <h3>8. تغيير الباقة والأسعار</h3>
+
+                <p>
+                    تخضع تغييرات الباقات والأسعار والفروقات
+                    المالية وتوقيت تطبيقها لإجراءات Apple
+                    والمتطلبات النظامية ذات الصلة.
+                </p>
+
+                <h3>9. حذف الحساب</h3>
+
+                <p>
+                    حذف التطبيق أو الحساب لا يؤدي تلقائيًا
+                    إلى إلغاء اشتراك Apple.
+                    يجب إدارة التجديد التلقائي بصورة مستقلة.
+                </p>
+
+            </article>
+
+            <!-- REFUNDS -->
+
+            <article class="policy" id="refund">
+
+                <h2>سياسة الإلغاء والاسترداد</h2>
+
+                <h3>1. إلغاء الاشتراك</h3>
+
+                <p>
+                    يمكن إلغاء التجديد التلقائي من إعدادات
+                    اشتراكات Apple في أي وقت.
+                    يستمر الاشتراك عادة حتى نهاية الفترة المدفوعة،
+                    ما لم يتم استرداد المبلغ أو إنهاء الصلاحية.
+                </p>
+
+                <h3>2. طلب استرداد المبلغ</h3>
+
+                <p>
+                    تتم معالجة طلبات استرداد مشتريات App Store
+                    بواسطة Apple، ويمكن تقديم الطلب من خلال:
+                </p>
+
+                <a class="button button-secondary"
+                   href="https://reportaproblem.apple.com"
+                   target="_blank" rel="noopener noreferrer">
+                    طلب استرداد من Apple
+                </a>
+
+                <h3>3. الموافقة على الاسترداد</h3>
+
+                <p>
+                    تخضع الطلبات لشروط Apple والحقوق النظامية
+                    للمستهلك. لا يضمن تقديم الطلب الموافقة عليه.
+                </p>
+
+                <h3>4. أثر الاسترداد</h3>
+
+                <p>
+                    عند استرداد المبلغ أو إلغاء صلاحية الاشتراك،
+                    قد يتوقف الوصول إلى المزايا المدفوعة.
+                </p>
+
+                <h3>5. مشكلات الدفع</h3>
+
+                <p>
+                    إذا تم خصم قيمة الاشتراك دون تفعيل العضوية،
+                    حاول استعادة المشتريات أو تواصل مع الدعم.
+                    لا ترسل بيانات بطاقتك البنكية أو كلمة مرور
+                    حساب Apple إلى الدعم الفني.
+                </p>
+
+                <h3>6. حقوق المستهلك</h3>
+
+                <p>
+                    لا تحد هذه السياسة من حقوق المستهلك
+                    الإلزامية بموجب الأنظمة المعمول بها.
+                </p>
+
+            </article>
+
+            <!-- ACCOUNT DELETION -->
+
+            <article class="policy" id="delete-account">
+
+                <h2>سياسة حذف الحساب والبيانات</h2>
+
+                <h3>1. الحق في حذف الحساب</h3>
+
+                <p>
+                    يحق للمستخدم طلب حذف حسابه وبياناته
+                    الشخصية وفق الأنظمة المعمول بها.
+                </p>
+
+                <h3>2. خطوات الحذف داخل التطبيق</h3>
+
+                <ol>
+                    <li>افتح تطبيق ذهب وفضة.</li>
+                    <li>انتقل إلى حسابي.</li>
+                    <li>انتقل إلى إدارة الحساب.</li>
+                    <li>اختر حذف الحساب والبيانات.</li>
+                    <li>أكمل التحقق من الهوية عند الحاجة.</li>
+                    <li>أكد عملية الحذف النهائي.</li>
+                </ol>
+
+                <p>
+                    عند تعذر تنفيذ الحذف داخل التطبيق،
+                    يمكن التواصل مع الدعم الفني لإتمام الطلب.
+                </p>
+
+                <h3>3. التحقق من الهوية</h3>
+
+                <p>
+                    قد يتطلب الحذف إعادة التحقق من الهوية
+                    باستخدام كلمة المرور أو تسجيل الدخول
+                    بواسطة Apple لحماية الحساب.
+                </p>
+
+                <h3>4. حساب الضيف</h3>
+
+                <p>
+                    يمكن طلب حذف حساب الضيف وبياناته المرتبطة به.
+                </p>
+
+                <h3>5. البيانات المشمولة بالحذف</h3>
+
+                <ul>
+                    <li>بيانات الحساب والمصادقة المرتبطة به.</li>
+                    <li>مقتنيات الذهب والفضة والمحفظة.</li>
+                    <li>بيانات الشراء والمصنعية المحفوظة.</li>
+                    <li>تنبيهات الأسعار.</li>
+                    <li>سجلات الزكاة.</li>
+                    <li>إعدادات الحساب.</li>
+                    <li>بيانات الأجهزة ورموز الإشعارات المرتبطة بالحساب.</li>
+                </ul>
+
+                <h3>6. البيانات المستثناة</h3>
+
+                <p>
+                    قد يتم الاحتفاظ ببعض البيانات اللازمة
+                    للوفاء بالتزامات نظامية أو مالية أو أمنية
+                    مشروعة، للمدة المسموح بها نظامًا.
+                </p>
+
+                <h3>7. الاشتراكات النشطة</h3>
+
+                <p>
+                    حذف الحساب لا يلغي اشتراك Apple تلقائيًا.
+                    يمكن إلغاء التجديد بصورة مستقلة.
+                    لا يشترط إلغاء الاشتراك لطلب حذف الحساب.
+                </p>
+
+                <h3>8. آثار الحذف</h3>
+
+                <p>
+                    حذف الحساب نهائي بالنسبة للبيانات التي
+                    تم حذفها. لا يؤدي الحذف إلى إزالة التقارير
+                    والملفات التي حفظها المستخدم خارج التطبيق.
+                </p>
+
+                <h3>9. طلب المساعدة</h3>
+
+                <p>
+                    عند تعذر حذف الحساب، تواصل معنا عبر البريد
+                    الإلكتروني المرتبط بحسابك إن أمكن.
+                    قد نطلب التحقق من الهوية، ولن نطلب منك
+                    إرسال كلمة المرور عبر البريد.
+                </p>
+
+                <a class="button button-primary"
+                   href="mailto:mstrategies11@gmail.com?subject=Gold%20and%20Silver%20-%20Account%20Deletion">
+                    التواصل لطلب حذف الحساب
+                </a>
+
+            </article>
+
+            <!-- FINANCIAL DISCLAIMER -->
+
+            <article class="policy" id="disclaimer">
+
+                <h2>إخلاء المسؤولية المالية</h2>
+
+                <h3>1. طبيعة المعلومات</h3>
+
+                <p>
+                    جميع أسعار الذهب والفضة والحسابات المعروضة
+                    تقدم لأغراض معلوماتية وتقديرية فقط.
+                </p>
+
+                <h3>2. المشورة الاستثمارية</h3>
+
+                <p>
+                    لا يقدم التطبيق توصيات استثمارية شخصية
+                    أو خدمات وساطة أو إدارة أموال،
+                    ولا ينفذ عمليات بيع أو شراء نيابة عن المستخدم.
+                </p>
+
+                <h3>3. اختلاف الأسعار</h3>
+
+                <p>
+                    قد تختلف الأسعار الفعلية بسبب تقلبات السوق
+                    وتوقيت التحديث وسعر الصرف والمصنعية
+                    والضرائب وحالة القطعة ونقاء المعدن
+                    ووزن الأحجار وسياسات المحلات.
+                </p>
+
+                <h3>4. البيع والشراء</h3>
+
+                <p>
+                    التقديرات لا تمثل عروضًا ملزمة لأي محل
+                    أو جهة تجارية.
+                </p>
+
+                <h3>5. المحفظة والأرباح والخسائر</h3>
+
+                <p>
+                    قيمة المقتنيات والأرباح والخسائر تقديرية
+                    ولا تمثل أرباحًا أو خسائر محققة فعليًا.
+                </p>
+
+                <h3>6. المصنعية ومقارنة المحلات</h3>
+
+                <p>
+                    عند توفر هذه الخدمات، تعتمد النتائج على
+                    البيانات والعروض المتاحة وقت المقارنة.
+                    لا يمثل ترشيح عرض معين ضمانًا بأنه الأفضل
+                    في السوق بالكامل.
+                </p>
+
+                <h3>7. التنبيهات</h3>
+
+                <p>
+                    قد تتأخر التنبيهات بسبب الشبكة أو مزودي
+                    البيانات أو خدمات الإشعارات.
+                    لا ينبغي الاعتماد عليها وحدها لاتخاذ
+                    قرارات مالية حساسة للوقت.
+                </p>
+
+                <h3>8. الزكاة</h3>
+
+                <p>
+                    حسابات الزكاة تقديرية وليست فتوى شرعية.
+                    يرجى التحقق من الأحكام المناسبة من الجهات المختصة.
+                </p>
+
+                <h3>9. التقارير</h3>
+
+                <p>
+                    التقارير الصادرة عن التطبيق مخصصة للمتابعة
+                    الشخصية ولا تعد شهادات تقييم رسمية
+                    أو مستندات محاسبية معتمدة.
+                </p>
+
+                <h3>10. مسؤولية القرار</h3>
+
+                <p>
+                    ينبغي التحقق من المعلومات والأسعار الفعلية
+                    قبل اتخاذ أي قرار بالشراء أو البيع.
+                    لا يضمن التطبيق تحقيق أرباح أو تجنب خسائر مالية.
+                </p>
+
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>تواصل معنا</h2>
+                <p>
+                    للاستفسارات والمقترحات والمشكلات التقنية
+                    وطلبات الخصوصية والاشتراكات.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="card">
+
+                    <h3>الدعم الفني</h3>
+
+                    <p>
+                        يمكنك التواصل مع فريق ذكاء الجوهرة
+                        بشأن تطبيق ذهب وفضة.
+                    </p>
+
+                    <a class="contact-email"
+                       href="mailto:mstrategies11@gmail.com">
+                        mstrategies11@gmail.com
+                    </a>
+
+                    <p>المملكة العربية السعودية</p>
+
+                    <br>
+
+                    <a class="button button-primary"
+                       href="mailto:mstrategies11@gmail.com">
+                        إرسال بريد إلكتروني
+                    </a>
+
+                    <div class="notice">
+                        يرجى توضيح المشكلة وإصدار التطبيق
+                        ونوع الجهاز عند التواصل بشأن مشكلة تقنية.
+                        لا ترسل كلمات المرور أو بيانات البطاقات البنكية.
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>كيف نقدر نساعدك؟</h3>
+
+                    <form id="supportForm">
+
+                        <label for="name">الاسم</label>
+
+                        <input id="name"
+                               type="text"
+                               maxlength="100"
+                               placeholder="اسمك"
+                               required>
+
+                        <label for="email">البريد الإلكتروني</label>
+
+                        <input id="email"
+                               type="email"
+                               maxlength="200"
+                               placeholder="example@email.com"
+                               required>
+
+                        <label for="subject">نوع الطلب</label>
+
+                        <select id="subject">
+                            <option>استفسار عام</option>
+                            <option>مشكلة تقنية</option>
+                            <option>مشكلة في الاشتراك</option>
+                            <option>استعادة المشتريات</option>
+                            <option>حذف الحساب</option>
+                            <option>طلب متعلق بالخصوصية</option>
+                            <option>اقتراح أو ملاحظة</option>
+                            <option>التعاون التجاري</option>
+                        </select>
+
+                        <label for="message">الرسالة</label>
+
+                        <textarea id="message"
+                                  maxlength="3000"
+                                  placeholder="اكتب تفاصيل طلبك هنا..."
+                                  required></textarea>
+
+                        <button class="button button-primary"
+                                type="submit">
+                            فتح البريد لإرسال الرسالة
+                        </button>
+
+                        <p style="font-size:12px;margin-top:12px">
+                            سيتم فتح تطبيق البريد على جهازك.
+                            يجب تأكيد إرسال الرسالة من تطبيق البريد.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <strong>ذهب وفضة | GOLD & SILVER</strong>
+
+        <p>أحد تطبيقات ذكاء الجوهرة</p>
+
+        <div class="footer-links">
+            <a href="#privacy">الخصوصية</a>
+            <a href="#terms">الشروط والأحكام</a>
+            <a href="#subscriptions">الاشتراكات</a>
+            <a href="#refund">الاسترداد</a>
+            <a href="#delete-account">حذف الحساب</a>
+            <a href="#disclaimer">إخلاء المسؤولية</a>
+            <a href="#contact">الدعم الفني</a>
+        </div>
+
+        <p>
+            المملكة العربية السعودية
+        </p>
+
+        <p>
+            جميع الحقوق محفوظة ©
+            <span id="year"></span>
+            ذكاء الجوهرة
+        </p>
+
+    </div>
+
+</footer>
+
+<script>
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    document.getElementById("supportForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const subject =
+                document.getElementById("subject").value;
+
+            const message =
+                document.getElementById("message").value.trim();
+
+            if (!name || !email || !message) {
+                return;
+            }
+
+            const emailSubject =
+                "ذهب وفضة - " + subject;
+
+            const emailBody =
+                "الاسم: " + name + "\n" +
+                "البريد الإلكتروني: " + email + "\n" +
+                "نوع الطلب: " + subject + "\n\n" +
+                "تفاصيل الطلب:\n" + message;
+
+            const mailto =
+                "mailto:mstrategies11@gmail.com" +
+                "?subject=" +
+                encodeURIComponent(emailSubject) +
+                "&body=" +
+                encodeURIComponent(emailBody);
+
+            window.location.href = mailto;
+        });
+
+</script>
+
+</body>
+</html>
